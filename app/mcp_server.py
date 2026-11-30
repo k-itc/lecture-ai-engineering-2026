@@ -28,7 +28,29 @@ server = MCPServer(
 server.tool()(tools.search_glossary)
 
 # TODO(宿題・基礎): get_lecture_summary も公開しよう
+server.tool()(tools.get_lecture_summary)
 
+#  宿題・実装 make_quiz ツールの定義と範囲外チェック
+@server.tool()
+def make_quiz(lecture: int) -> str:
+    """指定した回の用語から1つを選び、確認問題と答えを返す。
+
+    「第2回の確認問題を出して」のように、復習用の問題を求められたときに使う。
+    """
+
+    if lecture < 1 or lecture > 13:
+        return (
+            f"エラー: 第{lecture}回は存在しません。講義は第1回から第13回までです。"
+        )
+
+    # if lecture < 1 or lecture > 13:
+    #     raise ValueError(
+    #     f"第{lecture}回は存在しません。1〜13の間で指定してください。"
+    #     )
+
+    if hasattr(tools, "make_quiz"):
+        return tools.make_quiz(lecture)
+    return f"第{lecture}回の確認問題: （ダミー問題です）"
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="用語集 MCP サーバー")
